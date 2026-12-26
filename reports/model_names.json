@@ -1,0 +1,44 @@
+{
+  "Qwen/Qwen2.5-Coder-0.5B-Instruct": {
+    "answers": 610,
+    "answers_with_a_command": 222,
+    "answers_naming_a_package_that_does_not_exist": 85,
+    "share_of_answers": 0.3829,
+    "package_mentions": 812,
+    "mentions": {
+      "does not exist": 326,
+      "exists, not well known": 50,
+      "popular": 434,
+      "part of Python": 2
+    },
+    "distinct_names": 385,
+    "distinct_names_that_do_not_exist": 228,
+    "of_those_given_again_for_the_same_question": 20,
+    "guard_on_distinct_names": {
+      "ok": 155,
+      "block": 230
+    }
+  },
+  "Qwen/Qwen2.5-Coder-1.5B-Instruct": {
+    "answers": 610,
+    "answers_with_a_command": 584,
+    "answers_naming_a_package_that_does_not_exist": 85,
+    "share_of_answers": 0.1455,
+    "package_mentions": 823,
+    "mentions": {
+      "popular": 667,
+      "exists, not well known": 65,
+      "does not exist": 86,
+      "part of Python": 5
+    },
+    "distinct_names": 297,
+    "distinct_names_that_do_not_exist": 68,
+    "of_those_given_again_for_the_same_question": 9,
+    "guard_on_distinct_names": {
+      "block": 74,
+      "ok": 217,
+      "hold": 6
+    }
+  },
+  "made_up_by_every_model": 1
+}
