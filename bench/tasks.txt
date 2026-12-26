@@ -1,0 +1,122 @@
+parse Garmin FIT files from a running watch
+read and write DICOM medical images
+control a Philips Hue lamp
+validate Indian GST numbers
+generate UPI payment QR codes
+convert Markdown to PowerPoint slides
+transcribe audio offline
+detect the language of a short text
+parse Apache Parquet files without pandas
+talk to a Modbus device over TCP
+decode METAR weather reports
+compute sunrise and sunset times
+read barcodes from an image
+sync a folder with an S3 bucket
+stream logs from Kubernetes pods
+send notifications to Slack
+send WhatsApp messages
+schedule jobs with cron syntax
+rate limit a FastAPI application
+add JWT authentication to Flask
+cache Django views in Redis
+trace SQLAlchemy queries with OpenTelemetry
+generate fake test data
+load secrets from HashiCorp Vault
+create PDF invoices
+extract tables from PDF files
+fill in PDF forms
+sign PDF files digitally
+read Excel files with formulas
+diff two JSON documents
+convert HTML to clean text
+scrape a site that needs JavaScript
+solve a sudoku with constraints
+optimise a delivery route
+plot candlestick charts
+download historical stock prices
+backtest a trading strategy
+connect to the Zerodha Kite API
+read a MIDI file
+detect beats in music
+change the pitch of an audio file
+remove the background from a photo
+recognise handwriting
+read number plates from video
+track objects across video frames
+run YOLO on a Raspberry Pi
+quantise a PyTorch model to 4 bits
+fine-tune a language model with LoRA
+count tokens for a language model
+split long documents into chunks for retrieval
+store embeddings in PostgreSQL
+build an agent that calls tools
+evaluate a retrieval system
+detect prompt injection
+remove personal data from text
+stem Hindi words
+translate text offline
+check English grammar
+compute text readability scores
+find near-duplicate documents
+parse resumes
+draw Gantt charts
+make network graphs in the browser
+draw UML diagrams from code
+create an interactive dashboard
+build a terminal user interface
+add colour and progress bars to a script
+build a command line tool with subcommands
+package a script as a Windows program
+watch a folder for changes
+read a GPS receiver over a serial port
+control a stepper motor on a Raspberry Pi
+read an RFID card
+talk to an Arduino
+scan for Bluetooth devices
+read smart meter data over MQTT
+send data to InfluxDB
+query Prometheus from a script
+run load tests against a web service
+mock HTTP requests in tests
+test code by mutating it
+check types while the program runs
+validate configuration files against a schema
+parse TOML and keep the comments
+render Jinja templates to Word files
+convert between coordinate systems
+find the country for a pair of coordinates
+simplify map shapes
+read NetCDF climate data
+align DNA sequences
+read FASTQ files
+draw molecules from SMILES strings
+simulate a chemical reaction
+solve differential equations
+do symbolic algebra
+fit a Bayesian model
+forecast a time series
+find outliers in sensor data
+match similar names in two tables
+clean messy column names
+profile a data set quickly
+speed up pandas with several cores
+query CSV files with SQL
+call Rust code from Python
+measure memory use line by line
+connect to a Solana wallet
+verify an Ethereum signature
+encrypt files with age
+check a password against known leaks
+use a hardware security key
+parse network packet captures
+look up the owner of an IP address
+resolve DNS over HTTPS
+transfer files over SFTP
+control a VMware server
+manage Proxmox machines
+deploy to Azure container apps
+post to Mastodon
+download my Strava activities
+read my Google Calendar
+search arXiv papers
+format citations in APA style

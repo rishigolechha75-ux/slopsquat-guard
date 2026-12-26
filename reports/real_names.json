@@ -1,0 +1,23 @@
+{
+  "projects_on_pypi": 978762,
+  "malicious_names": {
+    "total": 1816,
+    "still_on_pypi": 80,
+    "spelling_imitates_a_popular_package": 106,
+    "how": {
+      "is one letter away from": 100,
+      "an extra word": 5,
+      "looks almost the same as": 1
+    }
+  },
+  "random_projects_outside_the_top_15000": {
+    "sample": 1000,
+    "spelling_imitates_a_popular_package": 9,
+    "let_through": 861,
+    "stopped_because": {
+      "new project": 90,
+      "no files": 43,
+      "similar name": 6
+    }
+  }
+}
