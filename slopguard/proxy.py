@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -70,7 +71,8 @@ class Handler(BaseHTTPRequestHandler):
         text = d.message
         if d.verdict == "hold":
             text += f" To allow it: slopguard allow {d.name}"
-        # pip prints the reason phrase, so the explanation goes there as well.
+        # pip only says that nothing was found, so whoever runs the server should
+        # show the explanation too. See on_decision.
         self._send(403, "text/plain; charset=utf-8", text, text)
 
     def _send(self, code, kind, body, reason=None, headers=None) -> None:
@@ -90,14 +92,21 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address) -> None:
+        """pip closes connections early when it has what it needs. That is fine."""
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
+
 def make_server(guard: Guard, port: int = 0, on_decision=None) -> ThreadingHTTPServer:
     """Listens on this machine only."""
     body = {"guard": guard}
     if on_decision:
         body["on_decision"] = staticmethod(on_decision)
-    server = ThreadingHTTPServer(("127.0.0.1", port), type("H", (Handler,), body))
-    server.daemon_threads = True
-    return server
+    return Server(("127.0.0.1", port), type("H", (Handler,), body))
 
 
 class running:

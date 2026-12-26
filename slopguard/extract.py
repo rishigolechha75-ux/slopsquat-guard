@@ -5,10 +5,12 @@ from __future__ import annotations
 import re
 import shlex
 
+# Up to the end of the command, but not stopping at a ; inside quotes.
+REST = r"""((?:"[^"\n]*"|'[^'\n]*'|[^\n;|&`])+)"""
 INSTALL = re.compile(
-    r"(?:python3?\s+-m\s+)?(?:uv\s+)?pip3?\s+install\s+(?P<a>.+)"
-    r"|(?:uv|poetry|pdm|pipenv|rye)\s+(?:add|install)\s+(?P<b>.+)"
-    r"|(?:uvx|pipx\s+(?:run|install))\s+(?P<c>\S+)"
+    rf"(?:python3?\s+-m\s+)?(?:uv\s+)?pip3?\s+install\s+{REST}"
+    rf"|(?:uv|poetry|pdm|pipenv|rye)\s+(?:add|install)\s+{REST}"
+    r"|(?:uvx|pipx\s+(?:run|install))\s+(\S+)"
 )
 TAKES_VALUE = {"-r", "--requirement", "-c", "--constraint", "-i", "--index-url", "-e", "--editable",
                "--extra-index-url", "-t", "--target", "-f", "--find-links", "--group", "-G",
@@ -16,8 +18,10 @@ TAKES_VALUE = {"-r", "--requirement", "-c", "--constraint", "-i", "--index-url",
 NAME = re.compile(
     r"([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\s*(?:\[[^\]]*\])?\s*(?:$|[<>=!~;@])"
 )
-PROSE = set("the a an this that it them these those your my any all some and or then to for with from "
-            "in on package packages module library dependencies following required".split())  # fmt: skip
+PROSE = set(
+    "the a an this that it them these those your my any all some and or then to for with from "
+    "in on package packages module library dependencies following required".split()
+)
 
 
 def package(word: str) -> str | None:
@@ -33,7 +37,7 @@ def from_commands(text: str) -> list[str]:
     found: list[str] = []
     text = re.sub(r"\\\r?\n\s*", " ", text)
     for m in INSTALL.finditer(text):
-        rest = re.split(r"&&|\|\||[;|`\n]| #", next(g for g in m.groups() if g))[0]
+        rest = next(g for g in m.groups() if g).split(" #")[0]
         try:
             words = shlex.split(rest)
         except ValueError:

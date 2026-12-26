@@ -8,3 +8,4 @@ data/
 build/
 NOTES.local.md
 .DS_Store
+.venv-bench/
