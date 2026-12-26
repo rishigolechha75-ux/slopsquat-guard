@@ -16,7 +16,7 @@ ERROR: No matching distribution found for flask-gpt-auth-helper
 
 ## Try it
 
-Python 3.10 or newer. There's nothing else to install.
+Python 3.11 or newer. There's nothing else to install.
 
 ```bash
 pip install git+https://github.com/rishigolechha75-ux/slopsquat-guard

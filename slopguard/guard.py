@@ -73,7 +73,7 @@ class Guard:
         self.popular, self.index, self.approvals = popular, index, approvals
         self.malware = {names.normalise(k): v for k, v in malware.items()}
         self.rules = rules or Rules()
-        self.now = now or (lambda: dt.datetime.now(dt.timezone.utc))
+        self.now = now or (lambda: dt.datetime.now(dt.UTC))
 
     def check(self, name: str) -> Decision:
         """Decide about one package. Raises Unavailable if the facts cannot be had."""

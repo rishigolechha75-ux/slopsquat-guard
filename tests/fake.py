@@ -9,7 +9,7 @@ import json
 import threading
 import zipfile
 
-NOW = dt.datetime.now(dt.timezone.utc)
+NOW = dt.datetime.now(dt.UTC)
 
 
 def wheel(name: str, version: str, needs=()) -> bytes:

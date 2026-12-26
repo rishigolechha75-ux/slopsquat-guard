@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "slopsquat-guard"
 version = "0.1.0"
 description = "Stops pip and uv from installing packages that an AI made up"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Rishi Golechha" }]
 dependencies = []
